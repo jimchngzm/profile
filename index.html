@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jim Chng | Senior Data Analyst & AI Specialist</title>
+  <meta name="description" content="Executive corporate profile of Jim Chng — Senior Data Analyst & AI Specialist with 10+ years in financial services, data science, and strategic real estate portfolio planning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --slate-900: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --border: #e2e8f0;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--slate-900);
+      background-color: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--slate-600);
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    /* Layout Helpers */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    section.alt-bg {
+      background-color: var(--bg-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      margin-bottom: 2rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: var(--white);
+      padding: 5.5rem 0 4.5rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      max-width: 720px;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: #1e40af;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+    }
+
+    /* Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .metric-card strong {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .metric-card span {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* Executive Summary */
+    .summary-text {
+      font-size: 1.05rem;
+      color: var(--slate-600);
+      max-width: 860px;
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .role-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .role-card:hover {
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .role-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .role-company {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .role-date {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--slate-600);
+      background: var(--bg-light);
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .role-list {
+      padding-left: 1.2rem;
+      color: var(--slate-600);
+      font-size: 0.95rem;
+    }
+
+    .role-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    .role-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-role {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sub-role-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Two-column Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .card-meta {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+    }
+
+    /* Certifications & Awards */
+    .cert-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .cert-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .cert-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--slate-600);
+    }
+
+    /* Skills */
+    .skill-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.7rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+    }
+
+    /* Contact & Footer */
+    .contact-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-box p {
+      color: #cbd5e1;
+      max-width: 560px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--slate-400);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 3.25rem 0;
+      }
+      .hero {
+        padding: 4rem 0 3.25rem;
+      }
+      .role-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">Jim Chng</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Singapore · Data Science, AI &amp; Financial Services</div>
+      <h1>Jim Chng</h1>
+      <p class="hero-subtitle">
+        Senior Data Analyst &amp; AI Specialist with 10+ years of experience translating complex business requirements into scalable analytics, machine-learning models, and strategic portfolio solutions across banking and corporate real estate.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:chngzhiming@gmail.com" class="btn btn-primary">Contact Me</a>
+        <a href="#experience" class="btn btn-outline">View Experience</a>
+        <a href="JimChng_Resume.pdf" class="btn btn-outline" target="_blank" rel="noopener">Download Resume (PDF)</a>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <strong>10+ Years</strong>
+          <span>Data Analytics, Banking &amp; Real Estate</span>
+        </div>
+        <div class="metric-card">
+          <strong>700+ Buildings</strong>
+          <span>Global Tech Portfolio Analytics (280K+ Staff)</span>
+        </div>
+        <div class="metric-card">
+          <strong>S$500M+ AUM</strong>
+          <span>Monthly High-Value Retention Leads Modeled</span>
+        </div>
+        <div class="metric-card">
+          <strong>MComp (AI) &amp; MBA</strong>
+          <span>NUS School of Computing &amp; Quantic</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Executive Summary -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label">Executive Profile</div>
+      <h2>Bridging Business Strategy &amp; Applied AI</h2>
+      <p class="summary-text">
+        A results-oriented leader combining commercial acumen with deep technical expertise in statistics, machine learning, and cloud data engineering. Proven track record of initiating and leading end-to-end analytics projects across financial services (HSBC, UOB, OCBC, Great Eastern) and global corporate real estate (JLL Technologies)—delivering measurable cost savings, operational efficiency, and high-value customer growth. Currently pursuing a Master of Computing in Artificial Intelligence at the National University of Singapore.
+      </p>
+    </div>
+  </section>
+
+  <!-- Work Experience -->
+  <section id="experience" class="alt-bg">
+    <div class="container">
+      <div class="section-label">Career Track</div>
+      <h2>Work Experience</h2>
+
+      <div class="timeline">
+        <!-- JLL -->
+        <article class="role-card">
+          <div class="role-header">
+            <div>
+              <div class="role-title">Senior Data Analyst, Strategic Portfolio Planning</div>
+              <div class="role-company">JLL Technologies</div>
+            </div>
+            <span class="role-date">Dec 2022 – Present</span>
+          </div>
+          <ul class="role-list">
+            <li>Deliver actionable analytics and strategic recommendations for a global real estate portfolio serving a top American technology MNC spanning <strong>700+ buildings and 280,000+ employees worldwide</strong>.</li>
+            <li>Execute portfolio optimization assessments, building profiling, occupancy analyses, and demand forecast reviews across complex asset, lease, financial, and project datasets on <strong>Google Cloud Platform</strong> and <strong>Google Workspace</strong>.</li>
+            <li>Lead data projects end-to-end—from requirements gathering and architecture to user testing, deployment, documentation, and ecosystem data quality improvements.</li>
+            <li>Establish standardized knowledge-transfer frameworks and technical documentation to support internal consistency and long-term scalability.</li>
+          </ul>
+        </article>
+
+        <!-- UOB -->
+        <article class="role-card">
+          <div class="role-header">
+            <div>
+              <div class="role-title">Assistant Vice President, Data Analytics (Group Retail &amp; Channel Operations)</div>
+              <div class="role-company">United Overseas Bank (UOB)</div>
+            </div>
+            <span class="role-date">Jun 2022 – Dec 2022</span>
+          </div>
+          <ul class="role-list">
+            <li>Engineered end-to-end data lake extraction workflows to fulfill regulatory and law enforcement requests (<strong>MAS, SPF, IRAS, CPIB</strong>) combating scams, fraud, and financial crime.</li>
+            <li>Automated recurring executive summary reporting and conducted deep-dive operational analyses to improve cost effectiveness.</li>
+            <li>Spearheaded transformation initiatives on the <strong>Cloudera</strong> platform for banking automation, data mining, and data warehouse solutioning while enforcing strict data privacy governance.</li>
+          </ul>
+        </article>
+
+        <!-- HSBC -->
+        <article class="role-card">
+          <div class="role-header">
+            <div>
+              <div class="role-title">Assistant Vice President, Data Analytics (Wealth &amp; Personal Banking)</div>
+              <div class="role-company">HSBC Singapore</div>
+            </div>
+            <span class="role-date">Nov 2019 – May 2022</span>
+          </div>
+          <ul class="role-list">
+            <li>Identified key customer segments driving <strong>80% of Deposits outflow</strong> and supported targeted digital activation outreach achieving a <strong>70% contact rate</strong>.</li>
+            <li>Built production machine-learning models (<strong>Logistic Regression, Cox Proportional Hazards Regression, K-Means Clustering</strong>) generating retention leads for <strong>1,200+ high-value customers monthly (~S$500M AUM)</strong>.</li>
+            <li>Delivered an end-to-end Digital Account Opening dashboard on Google Data Studio (<strong>0.13 FTE saved</strong>) and collaborated with Global Analytics on a self-serve Digital Banking analytics tool (<strong>0.37 FTE saved</strong>).</li>
+            <li>Pioneered local analytics service development on <strong>Google Cloud Platform</strong>.</li>
+          </ul>
+        </article>
+
+        <!-- Great Eastern -->
+        <article class="role-card">
+          <div class="role-header">
+            <div>
+              <div class="role-title">Business Analyst, Management Information System Project (Group Finance)</div>
+              <div class="role-company">Great Eastern Life Assurance</div>
+            </div>
+            <span class="role-date">Nov 2018 – Oct 2019</span>
+          </div>
+          <ul class="role-list">
+            <li>Supported implementation of a Group-Wide Management Information System covering Data Management and Investment Book of Records for performance and risk calculations.</li>
+            <li>Translated performance measurement and attribution requirements into functional specifications across business units, external vendors, and IT, and led User Acceptance Testing (UAT).</li>
+          </ul>
+        </article>
+
+        <!-- OCBC -->
+        <article class="role-card">
+          <div class="role-header">
+            <div>
+              <div class="role-title">Assistant Manager, Payment &amp; E-Banking Operations</div>
+              <div class="role-company">OCBC Bank</div>
+            </div>
+            <span class="role-date">Jul 2015 – Feb 2018</span>
+          </div>
+          <ul class="role-list">
+            <li>Co-led daily payment operations, MIS reporting, and cross-functional system UAT across Technology and Product units.</li>
+            <li>Automated end-of-day reconciliations and monthly billing consolidation using <strong>VBA macros</strong>, eliminating manual calculation and transcription errors.</li>
+            <li>Spearheaded a <strong>Six Sigma Lean</strong> digital payment form rollout, onboarding 6 departments end-to-end.</li>
+          </ul>
+          <div class="sub-role">
+            <div class="sub-role-title">Graduate Associate, Young Bankers Programme (Operations &amp; Technology)</div>
+            <ul class="role-list">
+              <li>Completed 1-year structured cross-departmental banking rotation spanning Remittance, FAST, GIRO, Syndicated Loans, Unsecured Loans, and Credit Cards.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <div class="section-label">Academic Foundation</div>
+      <h2>Education &amp; Professional Exams</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Master of Computing in Artificial Intelligence</h3>
+          <div class="card-meta">National University of Singapore (NUS) · Aug 2025 – Present</div>
+          <p>School of Computing — Graduate specialization in modern artificial intelligence, machine learning, and data mining.</p>
+        </div>
+
+        <div class="card">
+          <h3>Master of Business Administration (MBA)</h3>
+          <div class="card-meta">Quantic School of Business and Technology · Aug 2020 – Aug 2021</div>
+          <p>Executive business curriculum covering strategy, corporate finance, leadership, and markets.</p>
+        </div>
+
+        <div class="card">
+          <h3>Professional Diploma in Data Analytics</h3>
+          <div class="card-meta">NUS Institute of Systems Science (NUS-ISS) · Oct 2019 – Mar 2020</div>
+          <p>Applied predictive modeling, statistical analysis, and enterprise data analytics.</p>
+        </div>
+
+        <div class="card">
+          <h3>B.Sc. (Hons, 2nd Class Upper) in Statistics</h3>
+          <div class="card-meta">National University of Singapore (NUS) · May 2010 – Feb 2015</div>
+          <p>Specialisation in Finance &amp; Business Statistics; Second Major in Financial Mathematics. Faculty of Science Dean's List (3 semesters); NUS (Suzhou) Research Institute (2013–2014).</p>
+        </div>
+
+        <div class="card">
+          <h3>Financial Risk Manager (FRM) — Part 1 Passed</h3>
+          <div class="card-meta">Global Association of Risk Professionals (GARP) · Nov 2020</div>
+          <p>Foundations of risk management, quantitative analysis, financial markets, and valuation models.</p>
+        </div>
+
+        <div class="card">
+          <h3>Chartered Financial Analyst (CFA) — Level I Passed</h3>
+          <div class="card-meta">CFA Institute · Dec 2019</div>
+          <p>Ethical standards, quantitative methods, financial reporting, corporate finance, and portfolio management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications & Awards -->
+  <section id="certifications" class="alt-bg">
+    <div class="container">
+      <div class="section-label">Credentials &amp; Recognition</div>
+      <h2>Certifications &amp; Awards</h2>
+
+      <div class="cert-list">
+        <div class="cert-item">
+          <div class="cert-name">Google Advanced Data Analytics Professional Certificate</div>
+          <div class="cert-footer">
+            <span>Aug 2026</span>
+            <a href="https://www.coursera.org/account/accomplishments/professional-cert/VXG84OBM2ZDC" target="_blank" rel="noopener">Verify Credential →</a>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-name">Google Cloud Certified – Associate Cloud Engineer</div>
+          <div class="cert-footer">
+            <span>Oct 2024</span>
+            <a href="https://www.credly.com/badges/b39a9fab-125e-4ea6-99d1-01e02a7c359a" target="_blank" rel="noopener">Verify Badge →</a>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-name">Cloudera Data Analyst</div>
+          <div class="cert-footer"><span>Oct 2022</span></div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-name">HSBC Shining Star Award</div>
+          <div class="cert-footer"><span>Sep 2021</span></div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-name">AI for Industry (AI Singapore) – Data Scientist with R/Python</div>
+          <div class="cert-footer"><span>Aug 2019</span></div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-name">Excellent Service Award – Silver Award</div>
+          <div class="cert-footer"><span>Oct 2017</span></div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-name">Singapore Bloomberg Aptitude Test (BAT) Challenge – Gold Award</div>
+          <div class="cert-footer"><span>Dec 2014</span></div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-name">NUS Awards for Study Abroad Enhancement Scholarship</div>
+          <div class="cert-footer"><span>Dec 2013 – Jan 2014</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Languages -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-label">Technical Stack</div>
+      <h2>Skills &amp; Languages</h2>
+
+      <div class="card">
+        <div class="skill-group">
+          <h3>Programming &amp; Data Engineering</h3>
+          <div class="tags">
+            <span class="tag">Python (PySpark)</span>
+            <span class="tag">SQL (ANSI / Hive / Impala)</span>
+            <span class="tag">R</span>
+            <span class="tag">VBA</span>
+            <span class="tag">Google Apps Script</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Cloud, Big Data &amp; Analytics Platforms</h3>
+          <div class="tags">
+            <span class="tag">Google Cloud Platform (GCP)</span>
+            <span class="tag">Cloudera Data Platform</span>
+            <span class="tag">SAS</span>
+            <span class="tag">Google Data Studio / Looker Studio</span>
+            <span class="tag">Machine Learning &amp; Statistical Modeling</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Productivity &amp; Collaboration</h3>
+          <div class="tags">
+            <span class="tag">Google Workspace (Sheets, Docs, Slides, Gemini)</span>
+            <span class="tag">Microsoft Office (Excel, SharePoint, PowerPoint, Word)</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">English (Fluent – Written &amp; Spoken)</span>
+            <span class="tag">Mandarin (Fluent – Written &amp; Spoken)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2>Let's Connect</h2>
+        <p>
+          Open to discussions on senior data science, AI transformation, quantitative analytics, and strategic portfolio initiatives in Singapore.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:chngzhiming@gmail.com" class="btn btn-primary">chngzhiming@gmail.com</a>
+          <!-- Replace # with your actual LinkedIn profile URL -->
+          <a href="https://www.linkedin.com/" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn Profile</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <script>document.write(new Date().getFullYear());</script> Jim Chng. Hosted on GitHub Pages.
+  </footer>
+
+</body>
+</html>
